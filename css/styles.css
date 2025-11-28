@@ -1,0 +1,103 @@
+/* styles.css — colors, typography, cards */
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0366d6;
+  --accent-2:#10b981;
+  --danger:#ef4444;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  --radius:10px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+}
+
+.app{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+  width:240px;
+  background:linear-gradient(180deg,var(--card),#f8fafc);
+  padding:18px 14px;
+  border-right:1px solid #eef2f7;
+}
+.brand h1{margin:0;font-size:18px;color:var(--accent)}
+.nav{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.nav-link{display:block;padding:10px 12px;border-radius:8px;color:#374151;text-decoration:none}
+.nav-link:hover{background:#f1f5f9}
+.nav-link.active{background:var(--accent);color:#fff}
+
+/* Main area */
+.main{flex:1;padding:18px}
+.topbar{align-items:center;padding-bottom:12px;border-bottom:1px solid #e6eef8}
+.page-title{margin:0 0 0 12px;font-size:18px}
+.icon-btn{font-size:18px;padding:8px;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer}
+.icon-btn:hover{background:#eef2f7}
+.profile{align-items:center;gap:8px}
+.avatar{display:inline-flex;width:36px;height:36px;background:var(--accent);color:#fff;align-items:center;justify-content:center;border-radius:8px}
+.username{margin-left:6px}
+
+.container{margin-top:18px}
+
+/* Cards */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow);}
+.card .label{font-size:13px;color:var(--muted)}
+.card .value{font-size:22px;font-weight:600;margin-top:8px}
+.card .small{font-size:12px;color:var(--muted);margin-top:6px}
+
+.quick-actions{display:flex;gap:10px;margin-bottom:18px}
+.btn{padding:10px 14px;border-radius:8px;border:1px solid #dbeafe;background:#fff;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+
+.panel{background:var(--card);padding:12px;border-radius:10px;box-shadow:var(--shadow)}
+.panel-header{align-items:center;margin-bottom:8px}
+.controls input{padding:8px;border-radius:8px;border:1px solid #e6eef8}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #f1f5f9}
+th{font-size:13px;color:var(--muted)}
+
+.status-pill{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px}
+.status-complete{background:#ecfdf5;color:var(--accent-2)}
+.status-pending{background:#fff7ed;color:#f59e0b}
+.status-flagged{background:#fff1f2;color:var(--danger)}
+
+.footer{text-align:center;color:var(--muted);margin-top:18px}
+
+/* Responsive */
+@media (max-width:1100px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* Modal styles */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);z-index:60}
+.modal[aria-hidden="false"],.modal.show{display:flex}
+.modal-content{background:var(--card);padding:18px;border-radius:10px;width:520px;max-width:94%;box-shadow:0 12px 30px rgba(2,6,23,0.2)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.modal-body{max-height:60vh;overflow:auto}
+.modal-footer{display:flex;justify-content:flex-end;margin-top:12px}
+
+/* form inputs inside modals */
+.modal-body label{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.modal-body input, .modal-body select, .modal-body textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8;margin-top:6px}
+
+/* small helpers */
+.icon-btn{background:transparent;border:0;cursor:pointer}
+
+/* users table compact actions */
+.users-actions button{margin-right:6px}
+@media (max-width:700px){
+  .sidebar{display:none}
+  .stats-grid{grid-template-columns:1fr}
+  .quick-actions{flex-direction:column}
+}

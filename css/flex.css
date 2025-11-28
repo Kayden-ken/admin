@@ -1,0 +1,19 @@
+/* flex.css — small utility classes and sidebar responsive behaviour */
+
+.flex{display:flex}
+.flex-row{display:flex;flex-direction:row;align-items:center}
+.flex-col{display:flex;flex-direction:column}
+.justify-between{justify-content:space-between}
+.gap-8{gap:8px}
+.gap-12{gap:12px}
+
+/* Sidebar collapsed state (JS toggles class on body or #sidebar) */
+body.sidebar-collapsed .sidebar{width:72px}
+body.sidebar-collapsed .nav-link{padding-left:8px;padding-right:8px;text-align:center}
+body.sidebar-collapsed .brand h1{font-size:14px}
+
+/* small helpers */
+.center{display:flex;align-items:center;justify-content:center}
+
+/* Simple grid helper for cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}

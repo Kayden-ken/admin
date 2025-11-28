@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard — Donation & Assistance Management</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/flex.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <h1>DonateAssist</h1>
+      </div>
+      <nav class="nav">
+        <a class="nav-link active" href="#">Dashboard</a>
+        <a class="nav-link" href="#">Donations</a>
+        <a class="nav-link" href="#">Assistance Requests</a>
+        <a class="nav-link" href="#">Volunteers</a>
+        <a class="nav-link" href="#usersPanel">Users</a>
+        <a class="nav-link" href="#">Reports</a>
+        <a class="nav-link" href="#">Settings</a>
+        <a class="nav-link" id="logoutBtn" href="#">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar flex-row justify-between">
+        <div class="left flex-row">
+          <button id="toggleBtn" class="icon-btn">☰</button>
+          <h2 class="page-title">Admin Home</h2>
+        </div>
+        <div class="right flex-row">
+          <div class="profile">
+            <span class="avatar">A</span>
+            <span class="username">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="container">
+        <section class="stats-grid" id="statsGrid">
+          <!-- Stats cards rendered by JS -->
+        </section>
+
+        <section class="quick-actions">
+          <button class="btn primary" id="addDonation">+ Add Donation</button>
+          <button class="btn" id="manageAssistance">Manage Assistance</button>
+          <button class="btn" id="viewReports">View Reports</button>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header flex-row justify-between">
+            <h3>Recent Activity</h3>
+            <div class="controls flex-row">
+              <input id="searchInput" placeholder="Search by donor or request" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="activityTable">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Source</th>
+                  <th>Item / Request</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="usersPanel" style="margin-top:18px;">
+          <div class="panel-header flex-row justify-between">
+            <h3>User Management</h3>
+            <div class="controls flex-row">
+              <input id="userSearch" placeholder="Search users by name or email" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="usersTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- View User Modal -->
+        <div class="modal" id="viewUserModal" aria-hidden="true">
+          <div class="modal-content">
+            <header class="modal-header">
+              <h4>User Details</h4>
+              <button class="icon-btn" id="closeViewModal">✕</button>
+            </header>
+            <div class="modal-body" id="viewUserBody">
+              <!-- Populated by JS -->
+            </div>
+            <footer class="modal-footer">
+              <button class="btn" id="closeViewBtn">Close</button>
+            </footer>
+          </div>
+        </div>
+
+        <!-- Edit User Modal -->
+        <div class="modal" id="editUserModal" aria-hidden="true">
+          <div class="modal-content">
+            <header class="modal-header">
+              <h4>Edit User</h4>
+              <button class="icon-btn" id="closeEditModal">✕</button>
+            </header>
+            <div class="modal-body">
+              <form id="editUserForm">
+                <input type="hidden" id="editUserId" />
+                <label for="editName">Name</label>
+                <input id="editName" required />
+                <label for="editEmail">Email</label>
+                <input id="editEmail" type="email" required />
+                <label for="editRole">Role</label>
+                <select id="editRole">
+                  <option>Admin</option>
+                  <option>Coordinator</option>
+                  <option>Volunteer</option>
+                </select>
+                <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
+                  <button type="button" class="btn" id="cancelEdit">Cancel</button>
+                  <button type="submit" class="btn primary">Save</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <footer class="footer">
+          <small>© <span id="year"></span> DonateAssist — Essential Donation & Assistance Management System</small>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
